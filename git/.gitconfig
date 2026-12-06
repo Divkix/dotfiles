@@ -65,3 +65,6 @@
 	format = openpgp
 [gpg "ssh"]
 	allowedSignersFile = ~/.ssh/allowed_signers
+[credential "https://ampcode.com/"]
+	helper =
+	helper = !amp git-credential-helper

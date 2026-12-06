@@ -30,7 +30,7 @@ abbr -g -a www python3 -m http.server 8000
 abbr -g -a untar tar -zxvf
 
 # brew commands
-abbr -g -a bu "fisher update && brew update && brew upgrade --yes && pnpm update -g --latest && goup && pnx skills update -g && amp-skills-sync && claude update"
+abbr -g -a bu "fisher update && brew update && brew upgrade --yes && pnpm update -g --latest && goup && pnx skills update -g && amp-skills-sync && claude update && brew cleanup -s && pnpm store prune && go clean -cache"
 
 # coding agents
 abbr -g -a oc "opencode"

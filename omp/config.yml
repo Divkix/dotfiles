@@ -10,9 +10,9 @@ modelRoles:
   web: web/firecrawl
   judge: openrouter/~typesafe/jev-latest
   image: openrouter/meta/muse-image:auto
-  default: devin/swe-2:max
-  task: devin/swe-2-flash:max
-  smol: devin/swe-2-flash:max
+  default: anthropic/claude-opus-5-5:xhigh
+  smol: opencode-go/deepseek-v4.1-flash:max
+  task: devin/swe-2-1:medium
 defaultThinkingLevel: auto
 advisor:
   enabled: false
@@ -27,6 +27,8 @@ retry:
       - "@tiny"
       - "@smol"
       - "@default"
+    task:
+      - anthropic/claude-opus-5-5:medium
 cycleOrder:
   - smol
   - default
@@ -35,8 +37,8 @@ display:
   showTokenUsage: true
   cacheMissMarker: true
   collapseCompacted: true
-  hideToolActivity: true
   showTurnTime: false
+  toolActivity: concise
 memory:
   backend: "off"
 mnemopi:

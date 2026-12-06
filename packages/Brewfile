@@ -1,3 +1,4 @@
+tap "ampcode/tap"
 tap "anomalyco/tap", trusted: true
 tap "can1357/tap"
 tap "clerk/stable"
@@ -8,8 +9,6 @@ tap "warpdl/tap", trusted: true
 brew "node"
 # Browser automation CLI for AI agents
 brew "agent-browser"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Pyright fork with various improvements and built-in pylance features
 brew "basedpyright"
 # GNU internationalization (i18n) and localization (l10n) library
@@ -24,8 +23,6 @@ brew "bats-core"
 brew "btop"
 # Statistics utility to count lines of code
 brew "cloc"
-# CLI tool for Cloudflare Workers
-brew "cloudflare-wrangler"
 # Cross-platform make
 brew "cmake"
 # Get a file from an HTTP, HTTPS or FTP server
@@ -98,6 +95,8 @@ brew "nano"
 brew "ncdu"
 # Oracle Cloud Infrastructure CLI
 brew "oci-cli"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # High-performance formatting tool for JavaScript and TypeScript
 brew "oxfmt"
 # High-performance linter for JavaScript and TypeScript written in Rust
@@ -146,14 +145,20 @@ brew "watch"
 brew "wget"
 # CLI for Git worktree management, designed for parallel AI agent workflows
 brew "worktrunk"
+# CLI tool for Cloudflare Workers
+brew "wrangler"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
+# CLI for Amp, the frontier coding agent
+brew "ampcode/tap/ampcode", trusted: true
 # Coding agent with the IDE wired in
 brew "can1357/tap/omp", trusted: true
 # Command-line interface for Clerk
 brew "clerk/stable/clerk", trusted: true
 # View, create, manipulate, print and manage files in Portable Document Format
 cask "adobe-acrobat-pro"
+# Coding agent and development environment
+cask "amp-app"
 # Allows connection to a computer remotely
 cask "anydesk"
 # Screen recording software
@@ -162,6 +167,7 @@ cask "cap"
 cask "codex"
 # Coding agent with Devin Cloud integration
 cask "devin-cli"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
