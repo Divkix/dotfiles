@@ -3,7 +3,7 @@ anthropics/skills frontend-design
 backnotprop/bro bro
 blader/humanizer humanizer
 cloudflare/security-audit-skill security-audit
-divkix/agent-skills brand-naming doop-design doop-sync doop-to-code exhaustive-site-audit first-principle first-run-personas no-comments seo-plays
+divkix/agent-skills brand-naming exhaustive-site-audit first-principle first-run-personas no-comments seo-plays
 dreambigou/eli5 eli5
 humanlayer/skills show-me
 microsoft/playwright-cli playwright-cli
