@@ -414,7 +414,12 @@ exit 127
         settings = (claude_dir / "settings.json").read_text(encoding="utf-8")
         # __HOME__ placeholders become this machine's home directory.
         self.assertNotIn("__HOME__", settings)
-        self.assertIn("rex __internal session-start --agent claude", settings)
+        self.assertEqual(
+            json.loads(settings),
+            json.loads(
+                (self.fixture / "claude" / "settings.json").read_text(encoding="utf-8")
+            ),
+        )
         self.assertNotIn("herdr", settings)
         hook = claude_dir / "hooks" / "herdr-agent-state.sh"
         self.assertFalse(hook.exists())

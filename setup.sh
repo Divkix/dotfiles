@@ -22,6 +22,7 @@ FISH_FILES=(
     functions/fish_prompt.fish
     functions/fish_prompt_loading_indicator.fish
     functions/goup.fish
+    functions/amp-skills-sync.fish
 )
 
 # ---------------------------------------------------------------------------
