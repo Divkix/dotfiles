@@ -224,6 +224,7 @@ exit 0
                 "ghostty",
                 "zed",
                 "omp",
+                "pi",
                 "claude",
                 "codex",
                 "skills",
@@ -405,6 +406,57 @@ exit 127
             (self.fixture / "omp" / "AGENTS.md").read_text(encoding="utf-8"),
             "# global agent rules\n",
         )
+
+    def test_pi_setup_restores_settings_extensions_and_links_agents_md(self):
+        result = self.run_cmd("bash", "setup.sh", "restore", "pi")
+
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        pi_dir = self.home / ".pi" / "agent"
+        self.assertEqual(
+            (pi_dir / "settings.json").read_text(encoding="utf-8"),
+            (REPO_ROOT / "pi" / "settings.json").read_text(encoding="utf-8"),
+        )
+        self.assertTrue((pi_dir / "extensions" / "btw.ts").is_file())
+        self.assertTrue((pi_dir / "extensions" / "token-speed.ts").is_file())
+        self.assertTrue((pi_dir / "extensions" / "auto-title.ts").is_file())
+        self.assertEqual(
+            os.readlink(pi_dir / "AGENTS.md"),
+            str(self.home / ".omp" / "agent" / "AGENTS.md"),
+        )
+
+    def test_pi_setup_keeps_existing_agents_md_as_backup(self):
+        pi_dir = self.home / ".pi" / "agent"
+        self.write_file(pi_dir / "AGENTS.md", "my own pi rules\n")
+
+        result = self.run_cmd("bash", "setup.sh", "restore", "pi")
+
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        self.assertTrue((pi_dir / "AGENTS.md").is_symlink())
+        self.assertEqual(
+            (pi_dir / "AGENTS.md.bak").read_text(encoding="utf-8"),
+            "my own pi rules\n",
+        )
+
+    def test_update_captures_pi_settings_and_extensions_without_machine_state(self):
+        self.seed_update_sources()
+
+        result = self.run_cmd("bash", "setup.sh", "update", "pi")
+
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        pi_dir = self.fixture / "pi"
+        settings = json.loads((pi_dir / "settings.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            settings,
+            {"packages": ["npm:@pi9/context"], "hideThinkingBlock": True},
+        )
+        # Single-file .ts extensions are captured; subdirectory extensions and stale files are not.
+        self.assertEqual(
+            (pi_dir / "extensions" / "custom.ts").read_text(encoding="utf-8"),
+            "export default function () {}\n",
+        )
+        self.assertFalse((pi_dir / "extensions" / "sub-ext").exists())
+        self.assertFalse((pi_dir / "extensions" / "btw.ts").exists())
+        self.assertFalse((pi_dir / "auth.json").exists())
 
     def test_claude_setup_restores_settings_and_links_claude_md(self):
         result = self.run_cmd("bash", "setup.sh", "restore", "claude")
@@ -1036,6 +1088,27 @@ exit 1
             "  - opencode\n",
         )
         self.write_file(omp_dir / "AGENTS.md", "# global agent rules\n")
+
+        pi_dir = self.home / ".pi" / "agent"
+        self.write_file(
+            pi_dir / "settings.json",
+            json.dumps(
+                {
+                    "lastChangelogVersion": "1.10.0",
+                    "packages": ["npm:@pi9/context"],
+                    "hideThinkingBlock": True,
+                    "extensionChangelogVersions": {"pkg": "1.0.0"},
+                }
+            )
+            + "\n",
+        )
+        self.write_file(
+            pi_dir / "extensions" / "custom.ts", "export default function () {}\n"
+        )
+        self.write_file(
+            pi_dir / "extensions" / "sub-ext" / "index.ts", "export default {}\n"
+        )
+        self.write_file(pi_dir / "auth.json", '{"token": "never"}\n')
 
         claude_dir = self.home / ".claude"
         self.write_file(

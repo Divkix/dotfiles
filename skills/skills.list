@@ -1,4 +1,5 @@
 # agents: amp cline codex cursor droid fx gemini-cli github-copilot kilo kimi-code-cli opencode pi warp zed claude-code
+Effect-TS/skills effect-ts
 anthropics/skills frontend-design
 backnotprop/bro bro clean-room facts readback recap status
 blader/humanizer humanizer
@@ -9,6 +10,7 @@ dreambigou/eli5 eli5
 every-app/open-seo competitive-landscape competitor-analysis keyword-clustering keyword-research link-prospecting local-seo seo-audit seo-coach seo-project-setup seo-report simple-issue-description
 humanlayer/skills show-me
 mattpocock/skills ask-matt code-review codebase-design diagnosing-bugs domain-modeling grill-me grill-with-docs grilling handoff implement implement-spec improve-codebase-architecture pr prototype research retro setup-matt-pocock-skills tdd teach to-questionnaire to-spec to-tickets triage wait-what wayfinder wizard writing-for-agents
+mattzcarey/everystate formal-verification
 microsoft/playwright-cli playwright-cli
 planetscale/database-skills postgres
 shadcn/improve improve

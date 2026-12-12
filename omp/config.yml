@@ -35,8 +35,8 @@ display:
   showTokenUsage: true
   cacheMissMarker: true
   collapseCompacted: true
-  hideToolActivity: true
   showTurnTime: false
+  toolActivity: concise
 memory:
   backend: "off"
 mnemopi:
@@ -123,8 +123,6 @@ steeringMode: one-at-a-time
 interruptMode: immediate
 tools:
   approvalMode: yolo
-  xdevDocs: catalog
-  xdev: true
 ttsr:
   contextMode: discard
 snapcompact:
@@ -135,7 +133,7 @@ read:
 speech:
   enabled: false
 secrets:
-  enabled: false
+  enabled: off
 shellMinimizer:
   sourceOutlineLevel: default
 colorBlindMode: false
@@ -193,4 +191,4 @@ spelling:
 plan:
   enabled: false
 update:
-  auto: false
+  auto: true

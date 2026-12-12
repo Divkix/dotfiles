@@ -1,0 +1,8 @@
+{
+  "packages": [
+    "npm:@eggmasonvalue/pi-subagent",
+    "git:github.com/DietrichGebert/ponytail",
+    "npm:@pi9/context"
+  ],
+  "hideThinkingBlock": true
+}
