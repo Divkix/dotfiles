@@ -29,15 +29,6 @@ fzf_configure_bindings --directory=\cf
 set -g fzf_preview_dir_cmd lsd --all --icon never --color=always
 set -g fzf_fd_opts -t f -t l -p -H
 
-# enable experimental features in opencode
-set -gx OPENCODE_EXPERIMENTAL true
-set -gx OPENCODE_EXPERIMENTAL_NATIVE_LLM true
-set -gx OPENCODE_EXPERIMENTAL_WEBSOCKETS true
-set -gx OPENCODE_EXPERIMENTAL_WORKSPACES true
-
-# morphllm
-set -gx MORPH_API_KEY ""
-
 # set firecrawl key
 set -gx FIRECRAWL_API_KEY ""
 

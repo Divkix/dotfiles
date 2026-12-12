@@ -89,11 +89,20 @@
       "url": "https://mcp.posthog.com/mcp"
     }
   },
-  "agent_servers": {},
+  "agent_servers": {
+    "amp-acp": {
+      "default_config_options": {
+        "execution-environment": "orb"
+      },
+      "type": "registry"
+    }
+  },
   "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
     "notify_when_agent_waiting": "all_screens",
     "terminal_init_command": "omp",
-    "sidebar_side": "right",
     "dock": "left",
     "inline_assistant_model": {
       "provider": "zed.dev",
