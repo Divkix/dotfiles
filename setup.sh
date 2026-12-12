@@ -11,7 +11,7 @@ R="$PWD"
 step() { printf '\n=== %s ===\n' "$*"; }
 warn() { printf '!! %s\n' "$*" >&2; }
 
-MODULES=(packages fish fisher git ssh gnupg starship ghostty zed omp claude codex
+MODULES=(packages fish fisher git ssh gnupg starship ghostty zed omp pi claude codex
     skills herdr worktrunk btop gh agent-browser playwright macos)
 
 FISH_FILES=(
@@ -181,6 +181,11 @@ _codex_filter() {
         skip { next }
         /^$/ { blank = 1; next }
         { if (n++ && (blank || /^\[/)) print ""; blank = 0; print }' "$1"
+}
+
+# Drop pi's per-machine changelog counters; keep packages and preferences.
+_pi_settings_filter() {
+    jq 'del(.lastChangelogVersion, .extensionChangelogVersions)' "$1"
 }
 
 _skills_manifest() {
@@ -378,6 +383,40 @@ restore_omp() {
 update_omp() {
     take "$HOME/.omp/agent/config.yml" omp/config.yml _blank_yaml_secrets
     take "$HOME/.omp/agent/AGENTS.md" omp/AGENTS.md
+}
+
+restore_pi() {
+    local f
+    mkdir -p "$HOME/.pi/agent"
+    put pi/settings.json "$HOME/.pi/agent/settings.json"
+    for f in "$R"/pi/extensions/*.ts; do
+        [ -e "$f" ] || continue
+        put "pi/extensions/${f##*/}" "$HOME/.pi/agent/extensions/${f##*/}"
+    done
+    # AGENTS.md links to the shared OMP rules so both agents read one file; a real
+    # file already at that path is kept as AGENTS.md.bak rather than overwritten.
+    if [ -e "$HOME/.pi/agent/AGENTS.md" ] && [ ! -L "$HOME/.pi/agent/AGENTS.md" ]; then
+        mv "$HOME/.pi/agent/AGENTS.md" "$HOME/.pi/agent/AGENTS.md.bak"
+    fi
+    ln -sfn "$HOME/.omp/agent/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
+}
+
+update_pi() {
+    local f name
+    take "$HOME/.pi/agent/settings.json" pi/settings.json _pi_settings_filter
+    # Only single-file .ts extensions are captured; subdirectory extensions are skipped.
+    for f in "$HOME/.pi/agent/extensions"/*.ts; do
+        [ -f "$f" ] || continue
+        take "$f" "pi/extensions/${f##*/}"
+    done
+    for f in "$R"/pi/extensions/*.ts; do
+        [ -e "$f" ] || continue
+        name="${f##*/}"
+        if [ ! -e "$HOME/.pi/agent/extensions/$name" ]; then
+            rm -f "$f"
+            printf '  pruned pi/extensions/%s (live file missing)\n' "$name"
+        fi
+    done
 }
 
 restore_claude() {

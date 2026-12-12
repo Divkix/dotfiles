@@ -16,6 +16,7 @@ Previously used on:
 - `git/`
 - `ssh/`
 - `omp/` — Oh My Pi agent (`~/.omp/agent`)
+- `pi/` — Pi coding agent (`~/.pi/agent`)
 - `claude/` — Claude Code (`~/.claude`)
 - `codex/` — Codex CLI (`~/.codex`)
 - `skills/` — agent skills, reinstalled from a manifest
@@ -35,11 +36,18 @@ Previously used on:
 
 Each tool is backed up as a curated, secret-free subset of its live config:
 
-- **OMP** (`~/.omp/agent`): `AGENTS.md` (the global agent rules, also linked as Claude Code's
-  `~/.claude/CLAUDE.md`) and `config.yml` (with secret-bearing values such as `searxng.token`,
-  `searxng.basicPassword`, and `auth.broker.token` blanked to `""`; booleans and numbers are
-  left as-is). Provider credentials live in the `agent.db` auth store, sessions and history are
-  machine state, and `models.yml` can pin literal API keys — none of those are synced.
+- **OMP** (`~/.omp/agent`): `AGENTS.md` (the global agent rules, also linked as Pi's
+  `~/.pi/agent/AGENTS.md` and Claude Code's `~/.claude/CLAUDE.md`) and `config.yml` (with
+  secret-bearing values such as `searxng.token`, `searxng.basicPassword`, and `auth.broker.token`
+  blanked to `""`; booleans and numbers are left as-is). Provider credentials live in the
+  `agent.db` auth store, sessions and history are machine state, and `models.yml` can pin literal
+  API keys — none of those are synced.
+- **Pi** (`~/.pi/agent`): `settings.json` (with per-machine changelog counters stripped; configured
+  packages re-install on launch) and single-file custom `extensions/*.ts`. `AGENTS.md` is not
+  copied; it is re-linked to `~/.omp/agent/AGENTS.md`, and a real file already there is kept as
+  `AGENTS.md.bak`. `auth.json`, `mcp-auth.json`, `models-store.json`, `trust.json`, `sessions/`,
+  package installs under `npm/` and `git/`, and subdirectory extensions are machine state and are
+  not synced.
 - **Claude Code** (`~/.claude`): `settings.json`.
   `settings.json` is stored with `__HOME__` in place of the home directory (hook commands embed
   absolute paths in quotes) and restore swaps it back. `CLAUDE.md` is not copied; it is
