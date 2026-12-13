@@ -1,11 +1,11 @@
 # agents: amp cline codex cursor droid fx gemini-cli github-copilot kilo kimi-code-cli opencode pi warp zed claude-code
+Divkix/agent-skills brand-naming exhaustive-site-audit first-principle first-run-personas no-comments seo-plays
+DreambigOu/ELI5 eli5
 Effect-TS/skills effect-ts
 anthropics/skills frontend-design
 backnotprop/bro bro
 blader/humanizer humanizer
 cloudflare/security-audit-skill security-audit
-divkix/agent-skills brand-naming exhaustive-site-audit first-principle first-run-personas no-comments seo-plays
-dreambigou/eli5 eli5
 humanlayer/skills show-me
 mattzcarey/everystate formal-verification
 microsoft/playwright-cli playwright-cli
