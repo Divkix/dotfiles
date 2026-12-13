@@ -29,3 +29,5 @@ log/
 # Mac OS DS_Store
 .DS_Store
 .config/fish/conf.d/keychain.fish
+
+**/.claude/settings.local.json
